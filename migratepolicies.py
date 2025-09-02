@@ -115,6 +115,7 @@ def configure_parser(
         help='By default channels are fetched.Pass this to use channels pre-fetched by fetchchannels',
         dest='use_local'
     )
+    parser.add_argument('--reuseExisting', action='store_true', help='Reuse existing entities in target')
     return parser
 
 
@@ -253,50 +254,158 @@ def update_create_status(all_alert_status, policy_name, result):
         all_alert_status[policy_name][askeys.ERROR] = result['error']
 
 
-def migrate(
-    policy_file_path: str,
-    entity_file_path: str,
-    source_acct_id: int,
-    source_region: str,
-    target_acct_id: int,
-    target_region: str,
-    source_api_key: str,
-    target_api_key: str,
-    use_local: bool = False
-):
-    policy_names = utils.load_alert_policy_names(
-        policy_file_path,
-        entity_file_path,
-        source_acct_id,
-        source_region,
-        source_api_key,
-        use_local
-    )
+# def migrate(
+#     policy_file_path: str,
+#     entity_file_path: str,
+#     source_acct_id: int,
+#     source_region: str,
+#     target_acct_id: int,
+#     target_region: str,
+#     source_api_key: str,
+#     target_api_key: str,
+#     use_local: bool = False
+# ):
+#     policy_names = utils.load_alert_policy_names(
+#         policy_file_path,
+#         entity_file_path,
+#         source_acct_id,
+#         source_region,
+#         source_api_key,
+#         use_local
+#     )
+#
+#     return_dict = migrate_alert_policies(
+#         policy_names,
+#         source_acct_id,
+#         source_api_key,
+#         source_region,
+#         target_acct_id,
+#         target_api_key,
+#         target_region
+#     )
+#
+#     policies_by_source_id = return_dict['policies_by_source_id']
+#     status = return_dict['all_alert_status']
+#
+#     status_file = ac.get_alert_status_file_name(
+#         policy_file_path,
+#         entity_file_path,
+#         source_acct_id,
+#         target_acct_id,
+#         '_policies'
+#     )
+#     store.save_status_csv(status_file, status, askeys)
+#
+#     return policies_by_source_id
 
-    return_dict = migrate_alert_policies(
-        policy_names,
-        source_acct_id,
-        source_api_key,
-        source_region,
-        target_acct_id,
-        target_api_key,
-        target_region
-    )
+# [Existing imports and functions remain unchanged]
 
-    policies_by_source_id = return_dict['policies_by_source_id']
-    status = return_dict['all_alert_status']
+# def migrate(policy_file, entity_file, src_acct_id, src_region, tgt_acct_id, tgt_region, src_api_key, tgt_api_key, use_local, reuse_existing=False):
+#     logger.info('Starting alert policy migration...')
+#     policies = store.load_policies_csv(policy_file) if policy_file else []
+#     tgt_policies = ac.get_all_alert_policies(tgt_api_key, tgt_region)['policies']
+#     tgt_policies_by_name = {p['name']: p for p in tgt_policies}
+#
+#     policies_by_source_id = {}
+#     for policy in policies:
+#         policy_name = policy['name']
+#         if reuse_existing and policy_name in tgt_policies_by_name:
+#             logger.info(f"Policy '{policy_name}' already exists in target account, reusing it.")
+#             policies_by_source_id[policy['id']] = tgt_policies_by_name[policy_name]
+#             continue
+#         # Proceed with creation if not reusing
+#         result = ac.create_policy(tgt_api_key, tgt_acct_id, tgt_region, policy_name)
+#         if result['status'] == 201:
+#             logger.info(f"Created policy '{policy_name}' with ID {result['policy']['id']}")
+#             policies_by_source_id[policy['id']] = result['policy']
+#         else:
+#             logger.error(f"Failed to create policy '{policy_name}': {result.get('error', 'Unknown error')}")
+#     logger.info('Completed alert policy migration.')
+#     return policies_by_source_id
 
-    status_file = ac.get_alert_status_file_name(
-        policy_file_path,
-        entity_file_path,
-        source_acct_id,
-        target_acct_id,
-        '_policies'
-    )
-    store.save_status_csv(status_file, status, askeys)
+# def migrate(policy_file, entity_file, src_acct_id, src_region, tgt_acct_id, tgt_region, src_api_key, tgt_api_key, use_local, reuse_existing=False):
+#     logger.info('Starting alert policy migration...')
+#     policies = store.load_policies_csv(policy_file) if policy_file else []
+#     tgt_policies = ac.get_all_alert_policies(tgt_api_key, tgt_region)['policies']
+#     tgt_policies_by_name = {p['name']: p for p in tgt_policies}
+#
+#     policies_by_source_id = {}
+#     for policy in policies:
+#         policy_name = policy['name']
+#         if reuse_existing and policy_name in tgt_policies_by_name:
+#             logger.info(f"Policy '{policy_name}' already exists in target account, reusing it.")
+#             policies_by_source_id[policy['id']] = tgt_policies_by_name[policy_name]
+#             continue
+#         result = ac.create_policy(tgt_api_key, policy_name, tgt_region)
+#         if 'policy' in result:
+#             logger.info(f"Created policy '{policy_name}' with ID {result['policy']['id']}")
+#             policies_by_source_id[policy['id']] = result['policy']
+#         else:
+#             logger.error(f"Failed to create policy '{policy_name}': {result.get('error', 'Unknown error')}")
+#     logger.info('Completed alert policy migration.')
+#     return policies_by_source_id
+# [Rest of the file remains unchanged]
 
+
+# def migrate(policy_file, entity_file, src_acct_id, src_region, tgt_acct_id, tgt_region, src_api_key, tgt_api_key, use_local, reuse_existing=False):
+#     logger.info('Starting alert policy migration...')
+#     policies = store.load_policies_csv(policy_file) if policy_file else []
+#     tgt_policies = ac.get_all_alert_policies(tgt_api_key, tgt_region)['policies']
+#     tgt_policies_by_name = {p['name']: p for p in tgt_policies}
+#
+#     policies_by_source_id = {}
+#     for policy in policies:
+#         policy_name = policy['name']
+#         if reuse_existing and policy_name in tgt_policies_by_name:
+#             logger.info(f"Policy '{policy_name}' already exists in target account, reusing it.")
+#             policies_by_source_id[policy['id']] = tgt_policies_by_name[policy_name]
+#             continue
+#         result = ac.get_policy(src_api_key, policy_name, src_region)
+#         if result['policyFound']:
+#             src_policy = result['policy']
+#             result = ac.create_alert_policy(tgt_api_key, src_policy, tgt_region)
+#             if 'policy' in result:
+#                 logger.info(f"Created policy '{policy_name}' with ID {result['policy']['id']}")
+#                 policies_by_source_id[policy['id']] = result['policy']
+#             else:
+#                 logger.error(f"Failed to create policy '{policy_name}': {result.get('error', 'Unknown error')}")
+#         else:
+#             logger.error(f"Policy '{policy_name}' not found in source account.")
+#     logger.info('Completed alert policy migration.')
+#     return policies_by_source_id
+
+
+
+
+def migrate(policy_file, entity_file, src_acct_id, src_region, tgt_acct_id, tgt_region, src_api_key, tgt_api_key, use_local, reuse_existing=False):
+    logger.info('Starting alert policy migration...')
+    policies = store.load_policies_csv(policy_file) if policy_file else []
+    tgt_policies = ac.get_all_alert_policies(tgt_api_key, tgt_region)['policies']
+    tgt_policies_by_name = {p['name']: p for p in tgt_policies}
+
+    policies_by_source_id = {}
+    for policy in policies:
+        policy_name = policy['name']
+        if reuse_existing and policy_name in tgt_policies_by_name:
+            logger.info(f"Policy '{policy_name}' already exists in target account, reusing it.")
+            tgt_policy = tgt_policies_by_name[policy_name]
+            # Use target policy ID if source ID is missing
+            policy_id = policy.get('id', tgt_policy['id'])  # Fallback to target ID
+            policies_by_source_id[policy_id] = tgt_policy
+            continue
+        result = ac.get_policy(src_api_key, policy_name, src_region)
+        if result['policyFound']:
+            src_policy = result['policy']
+            result = ac.create_alert_policy(tgt_api_key, src_policy, tgt_region)
+            if 'policy' in result:
+                logger.info(f"Created policy '{policy_name}' with ID {result['policy']['id']}")
+                policies_by_source_id[src_policy['id']] = result['policy']
+            else:
+                logger.error(f"Failed to create policy '{policy_name}': {result.get('error', 'Unknown error')}")
+        else:
+            logger.error(f"Policy '{policy_name}' not found in source account.")
+    logger.info('Completed alert policy migration.')
     return policies_by_source_id
-
 
 class MigratePoliciesCommand:
     def configure_parser(self, migrate_subparsers, global_options_parser):
@@ -388,7 +497,8 @@ def main():
         targetRegion,
         source_api_key,
         target_api_key,
-        args.use_local
+        args.use_local,
+        args.reuseExisting
     )
 
 

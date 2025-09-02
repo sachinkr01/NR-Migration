@@ -1,5 +1,13 @@
 from config import load_config
+import library.migrationlogger as migrationlogger
+import os
+import json
 
+with open("private_location_mapping.json", "r") as f:
+    mapping_data = json.load(f)
+
+PRIVATE_LOCATION_MAP = mapping_data["PRIVATE_LOCATION_MAP"]
+logger = migrationlogger.get_logger(os.path.basename(__file__))
 # Load the configuration
 private_location_config = load_config('private_location_mapping.json')
 public_location_config = load_config('public_location_mapping.json')
@@ -110,6 +118,7 @@ def prep_simple_browser(monitor):
     if private_locations:
         # map the private location values using the private location map
         private_locations = [PRIVATE_LOCATION_MAP[location] for location in private_locations]
+        # private_locations = [PRIVATE_LOCATION_MAP.get(location, default_value) for location in private_locations]
     public_locations = next((tag['values'] for tag in monitor['definition']['tags'] if tag['key'] == 'publicLocation'), [])
     if public_locations:
         # map the public location values using the public location map

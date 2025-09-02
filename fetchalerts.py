@@ -51,20 +51,41 @@ def print_matching_conditions(src_account, src_api_key, conditions_from_file, sr
         log.info("No Conditions Found.")
 
 
+# def find_infra_conditions(condition_ids, found_conditions, policy, src_api_key, src_region):
+#     infra_conditions_by_id = ac.infra_conditions_by_id(src_api_key, policy['id'], src_region)
+#     if infra_conditions_by_id:
+#         condition_id_ints = list(map(int, condition_ids))
+#         for condition_id in condition_id_ints:
+#             if condition_id in infra_conditions_by_id:
+#                 log.info("FOUND CONDITION " + str(condition_id))
+#                 log.info("Policy : " + policy['name'] + "Condition : " + json.dumps(infra_conditions_by_id[condition_id]))
+#                 found_conditions[condition_id] = infra_conditions_by_id[condition_id]
+#                 found_conditions[condition_id]['policy_id'] = policy['id']
+#                 found_conditions[condition_id]['policy_name'] = policy['name']
+#     else:
+#         log.info("No Infra conditions found in " + policy['name'])
+
+
+
 def find_infra_conditions(condition_ids, found_conditions, policy, src_api_key, src_region):
     infra_conditions_by_id = ac.infra_conditions_by_id(src_api_key, policy['id'], src_region)
     if infra_conditions_by_id:
-        condition_id_ints = list(map(int, condition_ids))
-        for condition_id in condition_id_ints:
-            if condition_id in infra_conditions_by_id:
-                log.info("FOUND CONDITION " + str(condition_id))
-                log.info("Policy : " + policy['name'] + "Condition : " + json.dumps(infra_conditions_by_id[condition_id]))
-                found_conditions[condition_id] = infra_conditions_by_id[condition_id]
-                found_conditions[condition_id]['policy_id'] = policy['id']
-                found_conditions[condition_id]['policy_name'] = policy['name']
+        for condition_id in condition_ids:
+            try:
+                # Try to convert condition_id to an integer
+                condition_id_int = int(condition_id)
+                if condition_id_int in infra_conditions_by_id:
+                    log.info("FOUND CONDITION " + str(condition_id_int))
+                    log.info("Policy: " + policy['name'] + " Condition: " + json.dumps(infra_conditions_by_id[condition_id_int]))
+                    found_conditions[condition_id_int] = infra_conditions_by_id[condition_id_int]
+                    found_conditions[condition_id_int]['policy_id'] = policy['id']
+                    found_conditions[condition_id_int]['policy_name'] = policy['name']
+            except ValueError:
+                # Handle the case where condition_id cannot be converted to an integer
+                log.warning(f"Skipping non-integer condition_id: {condition_id}")
+                continue
     else:
         log.info("No Infra conditions found in " + policy['name'])
-
 
 def find_nrql_conditions(condition_ids, found_conditions, policy, src_account, src_api_key, src_region):
     log.info("Checking NRQL conditions in " + policy['name'])

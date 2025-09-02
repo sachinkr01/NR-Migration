@@ -1,17 +1,20 @@
 import argparse
+import csv
 import os
 import library.localstore as store
 import library.status.alertstatus as askeys
 import library.migrationlogger as m_logger
+# from library.central_logger import CentralLogger
 import library.clients.alertsclient as ac
 import library.utils as utils
+import library.migrationlogger as m_logger
 import fetchchannels
 
 # Migrates alert policy and assigned notification channels to targetAccount
 # Alert Policy and Notification Channels are created only if not present in the targetAccount
-
-log = m_logger.get_logger(os.path.basename(__file__))
-
+logger = m_logger.get_logger(os.path.basename(__file__))
+# log = m_logger.get_logger(os.path.basename(__file__))
+# logger = CentralLogger().get_logger(os.path.basename(__file__))
 
 def configure_parser():
     parser = argparse.ArgumentParser(description='Store Alert Policies and channels')
@@ -23,27 +26,46 @@ def configure_parser():
 
 
 def print_args(args, src_api_key, src_region):
-    log.info("Using sourceAccount : " + str(args.sourceAccount[0]))
-    log.info("Using sourceApiKey : " + len(src_api_key[:-4])*"*" + src_api_key[-4:])
-    log.info("sourceRegion : " + src_region)
+    logger.info("Using sourceAccount : " + str(args.sourceAccount[0]))
+    logger.info("Using sourceApiKey : " + len(src_api_key[:-4])*"*" + src_api_key[-4:])
+    logger.info("sourceRegion : " + src_region)
 
 
-def store_alert_policies(src_account, src_api_key, src_region):
-    log.info('Starting store alert policies.')
-    policies = ac.get_all_alert_policies(src_api_key, src_region)
-    store.save_alert_policies(src_account, policies)
-    policy_file_name = str(src_account)+'_policies.csv'
-    policy_names_file = store.create_output_file(policy_file_name)
-    with policy_names_file.open('a') as policy_names_out:
-        for policy in policies['policies']:
-            policy_name = policy['name']
-            # policy_name = store.sanitize(policy_name)
-            policy_names_out.write(policy_name + "\n")
-        policy_names_out.close()
-    log.info("Policy names stored in " + policy_file_name)
-    log.info("Policies JSON stored in " + "db/"+str(src_account)+"/alert_policies/alert_policies.json")
-    log.info('Finished store alert policies.')
-
+# def store_alert_policies(src_account, src_api_key, src_region):
+#     log.info('Starting store alert policies.')
+#     policies = ac.get_all_alert_policies(src_api_key, src_region)
+#     store.save_alert_policies(src_account, policies)
+#     policy_file_name = str(src_account)+'_policies.csv'
+#     policy_names_file = store.create_output_file(policy_file_name)
+#     with policy_names_file.open('a') as policy_names_out:
+#         for policy in policies['policies']:
+#             policy_name = policy['name']
+#             # policy_name = store.sanitize(policy_name)
+#             policy_names_out.write(policy_name + "\n")
+#         policy_names_out.close()
+#     log.info("Policy names stored in " + policy_file_name)
+#     log.info("Policies JSON stored in " + "db/"+str(src_account)+"/alert_policies/alert_policies.json")
+#     log.info('Finished store alert policies.')
+# def store_alert_policies(account_id, api_key, region):
+#     logger.info(f'Fetching alert policies for account {account_id}')
+#     client = ac.AlertsClient()  # Assuming AlertsClient is used
+#     policies = client.get_all_alert_policies(api_key, region)['policies']
+#     with open(f'output/{account_id}_policies.csv', 'w', newline='') as f:
+#         writer = csv.writer(f)
+#         writer.writerow(['id', 'name'])  # Ensure 'id' is a column
+#         for policy in policies:
+#             writer.writerow([policy['id'], policy['name']])
+#     logger.info(f'Saved {len(policies)} policies to output/{account_id}_policies.csv')
+def store_alert_policies(account_id, api_key, region):
+    logger.info(f'Fetching alert policies for account {account_id}')
+    # Use the existing function instead of AlertsClient
+    policies = ac.get_all_alert_policies(api_key, region)['policies']
+    with open(f'output/{account_id}_policies.csv', 'w', newline='') as f:
+        writer = csv.writer(f)
+        writer.writerow(['id', 'name'])  # Ensure 'id' is a column
+        for policy in policies:
+            writer.writerow([policy['id'], policy['name']])
+    logger.info(f'Saved {len(policies)} policies to output/{account_id}_policies.csv')
 
 def main():
     parser = configure_parser()

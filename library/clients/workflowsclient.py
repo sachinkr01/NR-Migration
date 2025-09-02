@@ -9,17 +9,14 @@ logger = nrlogger.get_logger(os.path.basename(__file__))
 ISSUES_FILTER_DEFAULT_NAME = 'Default Issue Filter name'
 
 class WorkflowsClient:
-
     def __init__(self):
         pass
-
 
     @staticmethod
     def query(func, user_api_key, account_id, region, cursor):
         payload = func(account_id, cursor)
         logger.debug(json.dumps(payload))
         return nerdgraph.GraphQl.post(user_api_key, payload, region)
-
 
     @staticmethod
     def workflows(account_id, cursor):
@@ -42,7 +39,7 @@ class WorkflowsClient:
                                             accountId
                                             configurations {
                                                 ... on AiWorkflowsNrqlConfiguration {
-                                                query
+                                                    query
                                                 }
                                             }
                                             createdAt
@@ -76,10 +73,9 @@ class WorkflowsClient:
                             }
                         }
                     }
-                }''' 
+                }'''
         variables = {'accountId': account_id, 'cursor': cursor}
         return {'query': query, 'variables': variables}
-
 
     @staticmethod
     def create_workflow(workflow, user_api_key, account_id, region):
@@ -92,30 +88,26 @@ class WorkflowsClient:
             'name',
             'workflowEnabled'
         ])
-        # creating a shallow copy using for loop
         for key, value in workflow.items():
             if key in workflowKeysToCopy:
                 workflowData[key] = value
-        if len(workflow['enrichments']) < 1:
+        if len(workflow.get('enrichments', [])) < 1:
             workflowData['enrichments'] = None
-        # Update channel id values in destinationConfigurations
-        logger.info(f"Update channel id values in destinationConfigurations")
         if 'destinationConfigurations' in workflow:
-            workflowData['destinationConfigurations'] = []
-            for destination_configuration in workflow['destinationConfigurations']:
-                workflowData['destinationConfigurations'].append({
-                    'channelId':  destination_configuration['targetChannelId'],
-                    'notificationTriggers': destination_configuration['notificationTriggers']
-                })
-        # Update policy id values in issuesFilter
-        logger.info(f"Update policy id values in issuesFilter")
+            workflowData['destinationConfigurations'] = [
+                {
+                    'channelId': dc['targetChannelId'] if 'targetChannelId' in dc else dc['channelId'],
+                    'notificationTriggers': dc['notificationTriggers']
+                }
+                for dc in workflow['destinationConfigurations']
+            ]
         predicates = []
         for predicate in workflow['issuesFilter']['predicates']:
             if predicate['attribute'] == 'labels.policyIds':
                 target_predicate = {
-                    'attribute': predicate['attribute'],  # String!
-                    'operator': predicate['operator'],  # iWorkflowsOperator!
-                    'values': predicate['targetValues']  # [String!]!
+                    'attribute': predicate['attribute'],
+                    'operator': predicate['operator'],
+                    'values': predicate['targetValues'] if 'targetValues' in predicate else predicate['values']
                 }
                 predicates.append(target_predicate)
             else:
@@ -123,32 +115,30 @@ class WorkflowsClient:
                 predicates.append(predicate)
         if 'issuesFilter' in workflow:
             if 'name' not in workflow['issuesFilter'] or workflow['issuesFilter']['name'] == '':
-                # Add default name if missing following breaking change in NerdGraph (https://github.com/newrelic/terraform-provider-newrelic/pull/2107)
                 workflow['issuesFilter']['name'] = ISSUES_FILTER_DEFAULT_NAME
             workflowData['issuesFilter'] = {
-                'name': workflow['issuesFilter']['name'],  # String: this is a guid, which is unexpected
-                'predicates': predicates,  # [AiWorkflowsPredicateInput!]!:
-                'type': workflow['issuesFilter']['type']  # AiWorkflowsFilterType!:
+                'name': workflow['issuesFilter']['name'],
+                'predicates': predicates,
+                'type': workflow['issuesFilter']['type']
             }
         payload = WorkflowsClient.workflow_payload(account_id, workflowData)
         logger.debug(json.dumps(payload))
         result = nerdgraph.GraphQl.post(user_api_key, payload, region)
-        if 'response' in result:
-            if len(result['response']['data']['aiWorkflowsCreateWorkflow']['errors']) > 0:
-                logger.error(f"Error : {result['response']['data']['aiWorkflowsCreateWorkflow']['errors']}")
-            else:
-                workflow_id =  result['response']['data']['aiWorkflowsCreateWorkflow']['workflow']['id']
-                workflow.setdefault('targetWorkflowId', workflow_id)
-                logger.info(f"Workflow {workflow['name']} with id {workflow['targetWorkflowId']} creation complete.")
+        if 'response' in result and len(result['response']['data']['aiWorkflowsCreateWorkflow']['errors']) == 0:
+            workflow_id = result['response']['data']['aiWorkflowsCreateWorkflow']['workflow']['id']
+            workflow['id'] = workflow_id
+            workflow['targetWorkflowId'] = workflow_id
+            logger.info(f"Workflow {workflow['name']} with id {workflow_id} creation complete.")
+        else:
+            logger.error(f"Error: {result.get('response', {}).get('data', {}).get('aiWorkflowsCreateWorkflow', {}).get('errors', 'Unknown error')}")
         return result
-
 
     @staticmethod
     def workflow_payload(account_id, workflowData):
         mutation = '''mutation ($accountId: Int!, $workflowData: AiWorkflowsCreateWorkflowInput!) {
-        aiWorkflowsCreateWorkflow(
-            accountId: $accountId
-            createWorkflowData: $workflowData) {
+            aiWorkflowsCreateWorkflow(
+                accountId: $accountId
+                createWorkflowData: $workflowData) {
                 workflow {
                     id
                     name
@@ -196,7 +186,6 @@ class WorkflowsClient:
             WorkflowsClient.delete_workflow(workflow, user_api_key, account_id, region, delete_channels)
         logger.info(f"Workflow deletion for account {account_id} complete.")
 
-
     @staticmethod
     def delete_workflow(workflow, user_api_key, account_id, region, delete_channels=True):
         logger.info(f"Workflow {workflow['name']} with id {workflow['id']} deletion started.")
@@ -205,11 +194,10 @@ class WorkflowsClient:
         result = nerdgraph.GraphQl.post(user_api_key, payload, region)
         if 'response' in result:
             if result['response']['data']['aiWorkflowsDeleteWorkflow']['errors'] is not None:
-                logger.error(f"Error : {result['response']['data']['aiWorkflowsDeleteWorkflow']['errors']}")
+                logger.error(f"Error: {result['response']['data']['aiWorkflowsDeleteWorkflow']['errors']}")
             else:
                 logger.info(f"Workflow {workflow['name']} with id {workflow['id']} deletion complete.")
         return result
-
 
     @staticmethod
     def delete_workflow_payload(account_id, delete_channels, id):

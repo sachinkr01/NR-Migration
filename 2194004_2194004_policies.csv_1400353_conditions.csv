@@ -1,0 +1,158 @@
+name,ConditionName,SourceMonitor,TargetMonitor,TargetAccount,TargetEntity,ConditionExistedInTarget,SourceEntity,status,error,reused
+CCM - Host no longer reporting to New Relic-infracon1,CCM - System Not Reporting to NR for 10 min,,,,,,,,,
+ProvOps-infracon1,ProvOps-Host not responding,,,,,,,,,
+ProvOps-infracon2,ProvOps-Memory Exceeds 90%,,,,,,,,,
+ProvOps-infracon3,ProvOps-Disk Space,,,,,,,,,
+CCM - CPU Alarms-infracon1,QA VOD CPU,,,,,,,,,
+CCM - CPU Alarms-infracon2,CCM - 1min processor load is too high,,,,,,,,,
+CCM - CPU Alarms-infracon3,CCM - CPU I/O Wait above 30% for 30 minutes,,,,,,,,,
+CCM - Storage Alarms-infracon1,CCM - Filesystem has less than 10 percent free space,,,,,,,,,
+CCM - Memory Alarms-infracon1,CCM - Lack of available memory on server,,,,,,,,,
+CCM - Process Alarms-infracon1,CCM - Varnish not running,,,,,,,,,
+CCM - Process Alarms-infracon2,CCM - SSH server is not running on server,,,,,,,,,
+CCM - Process Alarms-infracon3,CCM - Too many processes running on server,,,,,,,,,
+CCM - Login Test-nrqlcon1,CCM_DHCP_DEV_API,,,,,,,,,True
+CCM - Login Test-nrqlcon2,CCM_DHCP_QA_API,,,,,,,,,True
+CCM - Login Test-nrqlcon3, CCM_CVM_DevA_UI_Login_New,,,,,,,,,True
+CCM - Login Test-nrqlcon4,CCM_SAIL_QA2_01_Health_New,,,,,,,,,True
+CCM - Login Test-nrqlcon5,IDM_QA2_Idm.east.cox.net - myemail,,,,,,,,,True
+CCM - Login Test-nrqlcon6,IDM_QA1_Idm.east.cox.net - myemail,,,,,,,,,True
+CCM - Login Test-nrqlcon7,IDM_Dev_Idm.east.cox.net - myemail,,,,,,,,,True
+CCM - Login Test-nrqlcon8,CCM - IDM_CB_WEBSERVICES_QA3,,,,,,,,,True
+CCM - Login Test-nrqlcon9,SI_QA_Login,,,,,,,,,True
+CCM - Login Test-nrqlcon10,SI_Dev_Login,,,,,,,,,True
+CCM - Login Test-nrqlcon11,DNSFW_QA1_VIP_Health,,,,,,,,,True
+CCM - Login Test-nrqlcon12,DNSFW_QA1_02_Health,,,,,,,,,True
+CCM - Login Test-nrqlcon13,DNSFW_QA1_01_Health,,,,,,,,,True
+CCM - Login Test-nrqlcon14,DNSFW_Dev_VIP_Health,,,,,,,,,True
+CCM - Login Test-nrqlcon15,DNSFW_Dev_02_Health,,,,,,,,,True
+CCM - Login Test-nrqlcon16,DNSFW_Dev_01_Health,,,,,,,,,True
+CCM - Login Test-nrqlcon17,CG_QA2,,,,,,,,,True
+CCM - Login Test-nrqlcon18,CG_QA1,,,,,,,,,True
+CCM - Login Test-nrqlcon19,CG_Dev4,,,,,,,,,True
+CCM - Login Test-nrqlcon20,CG_Dev1,,,,,,,,,True
+CCM - Login Test-nrqlcon21,SAIL_QA2_02_Health,,,,,,,,,True
+CCM - Login Test-nrqlcon22,SAIL_QA2_01_Health,,,,,,,,,True
+CCM - Login Test-nrqlcon23,SAIL_QA1_VIP_Health,,,,,,,,,True
+CCM - Login Test-nrqlcon24,SAIL_QA1_Login,,,,,,,,,True
+CCM - Login Test-nrqlcon25,SAIL_QA1_01_Health,,,,,,,,,True
+CCM - Login Test-nrqlcon26,SAIL_QA1_01_Health,,,,,,,,,True
+CCM - Login Test-nrqlcon27,SAIL_Dev3_VIP_Health,,,,,,,,,True
+CCM - Login Test-nrqlcon28,SAIL_Dev3_Login,,,,,,,,,True
+CCM - Login Test-nrqlcon29,SAIL_Dev3_Login,,,,,,,,,True
+CCM - Login Test-nrqlcon30,SAIL_Dev3_01_Health,,,,,,,,,True
+CCM - Login Test-nrqlcon31,SAIL_Dev3_02_Health,,,,,,,,,True
+CCM - Login Test-nrqlcon32,SAIL_Dev2_VIP_Health,,,,,,,,,True
+CCM - Login Test-nrqlcon33,SAIL_Dev2_Login,,,,,,,,,True
+CCM - Login Test-nrqlcon34,SAIL_Dev1_VIP_Health,,,,,,,,,True
+CCM - Login Test-nrqlcon35,SAIL_Dev1_Login,,,,,,,,,True
+CCM - Login Test-nrqlcon36,SAIL_Dev1_02_Health,,,,,,,,,True
+CCM - Login Test-nrqlcon37,SAIL_Dev1_01_Health,,,,,,,,,True
+CCM - Login Test-nrqlcon38,IDM_Dev_01_Login,,,,,,,,,True
+CCM - Login Test-nrqlcon39,IDM_Dev_VIP_Login,,,,,,,,,True
+CCM - Login Test-nrqlcon40,IDM_QA2_VIP_Login,,,,,,,,,True
+CCM - Login Test-nrqlcon41,IDM_QA1_VIP_Login,,,,,,,,,True
+CCM - Login Test-nrqlcon42,IDM_QA2_01_Login,,,,,,,,,True
+CCM - Login Test-nrqlcon43,IDM_QA1_01_login,,,,,,,,,True
+CCM - Login Test-infracon1,IDM CB Federation JBoss Down,,,,,,,,,
+CCM - Login Test-infracon2,IDM CB Web Servers Down,,,,,,,,,
+CCM - Login Test-infracon3,IDM Webagent down,,,,,,,,,
+CCM - Login Test-infracon4,IDM Apache Service Down,,,,,,,,,
+CCM - Login Test-infracon5,IDM Policy Service Down,,,,,,,,,
+CCM - Login Test-infracon6,JBoss not running on IDM webservices jboss servers,,,,,,,,,
+CCM - Login Test-infracon7,CCM - JBoss not running on IDM login/tools jboss servers,,,,,,,,,
+CCM - Tools Alert-nrqlcon1,CCM - Bitbucket - * - Login Too Slow,,,,,,,,,True
+CCM - Tools Alert-nrqlcon2,CCM - Jenkins - * - Login Too Slow,,,,,,,,,True
+CCM - Tools Alert-nrqlcon3,CCM - Jira - * - Login Too Slow,,,,,,,,,True
+Kenisis-DEV-infracon1,Host not responding,,,,,,,,,
+Kenisis-DEV-infracon2,Disk >90% full,,,,,,,,,
+Kenisis-DEV-infracon3,CPU >90%,,,,,,,,,
+Sail Servers-infracon1,QA:SND:CPU > 90%,,,,,,,,,
+Sail Servers-infracon2,QA:SND:SWAP > 9GB,,,,,,,,,
+Sail Servers-infracon3,QA:SND:Disk Space > 90%,,,,,,,,,
+Sail Servers-infracon4,DEV:SWAP > 9GB,,,,,,,,,
+Sail Servers-infracon5,DEV:Disk Space > 90%,,,,,,,,,
+Sail Servers-infracon6,DEV:CPU > 90%,,,,,,,,,
+Granite Weblogic deployment failure alert-nrqlcon1,Weblogic deployment status,,,,,,,,,True
+GNIS - Infrastructure-infracon1,GNIS - Storage - QA - Linux,,,,,,,,,
+GNIS - Infrastructure-infracon2,GNIS - Storage - Staging - Linux,,,,,,,,,
+GNIS - Infrastructure-infracon3,GNIS - Memory - Staging - Linux,,,,,,,,,
+GNIS - Infrastructure-infracon4,GNIS - CPU - Staging,,,,,,,,,
+GNIS - Infrastructure-infracon5,GNIS - Memory - QA - Linux,,,,,,,,,
+GNIS - Infrastructure-infracon6,GNIS - CPU - QA - Linux,,,,,,,,,
+GNIS - Infrastructure-infracon7,GNIS - CPU - Development - Linux,,,,,,,,,
+GNIS - Infrastructure-infracon8,GNIS - Storage - Staging,,,,,,,,,
+GNIS - Infrastructure-infracon9,GNIS - Storage - QA,,,,,,,,,
+GNIS - Infrastructure-infracon10,GNIS - Storage - Development,,,,,,,,,
+GNIS - Infrastructure-infracon11,GNIS - CPU - Staging,,,,,,,,,
+GNIS - Infrastructure-infracon12,GNIS - Memory - Staging,,,,,,,,,
+GNIS - Infrastructure-infracon13,GNIS - CPU - QA,,,,,,,,,
+GNIS - Infrastructure-infracon14,GNIS - Memory - QA,,,,,,,,,
+GNIS - Infrastructure-infracon15,GNIS - Memory - Development,,,,,,,,,
+GNIS - Infrastructure-infracon16,GNIS - CPU - Development,,,,,,,,,
+myWorld - Infrastructure-infracon1,myWorld - CPU - LEs - Linux,,,,,,,,,
+myWorld - Infrastructure-infracon2,myWorld - Storage - Staging,,,,,,,,,
+myWorld - Infrastructure-infracon3,myWorld - Storage - QA,,,,,,,,,
+myWorld - Infrastructure-infracon4,myWorld - Storage - Development,,,,,,,,,
+myWorld - Infrastructure-infracon5,myWorld - CPU - Staging,,,,,,,,,
+myWorld - Infrastructure-infracon6,GNIS - Memory - Staging,,,,,,,,,
+myWorld - Infrastructure-infracon7,myWorld - CPU - QA,,,,,,,,,
+myWorld - Infrastructure-infracon8,myWorld - Memory - QA,,,,,,,,,
+myWorld - Infrastructure-infracon9,myWorld - CPU - Development,,,,,,,,,
+myWorld - Infrastructure-infracon10,myWorld - Memory - Development,,,,,,,,,
+RAMT - Infrastructure-infracon1,RAMT - Storage - QA,,,,,,,,,
+RAMT - Infrastructure-infracon2,RAMT - Storage - Development,,,,,,,,,
+RAMT - Infrastructure-infracon3,RAMT - CPU - QA,,,,,,,,,
+RAMT - Infrastructure-infracon4,RAMT - Memory - QA,,,,,,,,,
+RAMT - Infrastructure-infracon5,RAMT - CPU - Development,,,,,,,,,
+RAMT - Infrastructure-infracon6,RAMT - Memory - Development,,,,,,,,,
+Granite Weblogic Server failure alert-nrqlcon1,Weblogic server status,,,,,,,,,True
+Granite Weblogic Data Source failure alert-nrqlcon1,LeakConnectionCount,,,,,,,,,True
+Granite Weblogic Data Source failure alert-nrqlcon2,ActiveConnectionHighCount,,,,,,,,,True
+Granite Weblogic Data Source failure alert-nrqlcon3,Weblogic data source status,,,,,,,,,True
+Granite Weblogic JMS failure alert-nrqlcon1,Weblogic JMS status,,,,,,,,,True
+Granite Weblogic Threads failure alert-nrqlcon1,StuckThreadCount,,,,,,,,,True
+Granite Weblogic Threads failure alert-nrqlcon2,HoggingThreadCount,,,,,,,,,True
+Kubernetes default alert policy-infracon1,CCM - Pod not ready,,,,,,,,,
+Kubernetes default alert policy-infracon2,CCM - Container CPU request too high,,,,,,,,,
+Kubernetes default alert policy-infracon3,ETCD open file descriptors,,,,,,,,,
+Kubernetes default alert policy-infracon4,ReplicaSet doesn't have desired amount of pods,,,,,,,,,
+Kubernetes default alert policy-infracon5,Container is running out of space,,,,,,,,,
+Kubernetes default alert policy-infracon6,Pod is not ready,,,,,,,,,
+Kubernetes default alert policy-infracon7,Pod was unable to be scheduled,,,,,,,,,
+Kubernetes default alert policy-infracon8,Container Memory Usage % is too high,,,,,,,,,
+Kubernetes default alert policy-infracon9,Container CPU Usage % is too high,,,,,,,,,
+CCM - Container Too Many Cores - Test Policy-infracon1,CCM - Container Too Many Cores,,,,,,,,,
+OSS - CPU Usage-acon1,CPU is above 95%,,,,NOT_FOUND,,OSS - CCM - SMART INTEGRATOR (DEV),,TGT_ENTITY_NOT_FOUND,
+OSS - RAM Usage-acon1,High Memory Usage,,,,NOT_FOUND,,OSS - CCM - SMART INTEGRATOR (DEV),,TGT_ENTITY_NOT_FOUND,
+OSS - Pod Count-infracon1,Low Pod Count,,,,,,,,,
+OSS - Mint QA2-infracon1,OSS - MINT QA2 - disk usage above 90%,,,,,,,,,
+OSS - Mint QA2-infracon2,OSS - MINT QA2 - Host not reporting or reachable,,,,,,,,,
+OSS - Mint QA2-infracon3,OSS - MINT QA2 - Chronyd process monitor (for time-sync),,,,,,,,,
+OSS - Mint QA2-infracon4,MINT-qa2-disk-usage-alert,,,,,,,,,
+OSS - Mint Dev1-infracon1,MINT-qa1-container-cpu-usage-alert,,,,,,,,,
+OSS - Mint Dev1-infracon2,MINT-qa1-container-cpu-usage-alert,,,,,,,,,
+OSS - Mint Dev1-infracon3,MINT-qa1-disk-usage-alert,,,,,,,,,
+OSS - Mint Dev1-infracon4,MINT-qa1-process-usage-alert,,,,,,,,,
+OSS - Mint Dev1-infracon5,MINT-qa1-cpu-usage-alert,,,,,,,,,
+OSS - Mint Dev1-infracon6,MINT-dev1-container-cpu-usage-alert,,,,,,,,,
+OSS - Mint Dev1-infracon7,MINT-dev1-process-usage-alert,,,,,,,,,
+OSS - Mint Dev1-infracon8,MINT-dev1-cpu-usage-alert,,,,,,,,,
+OSS - Mint Dev1-infracon9,MINT-dev1-disk-usage-alert,,,,,,,,,
+Golden Signals-nrqlcon1,Low Application Throughput,,,,,,,,,True
+Golden Signals-nrqlcon2,High Application Response Time,,,,,,,,,True
+Golden Signals-nrqlcon3,High Application Error percentage,,,,,,,,,True
+Golden Signals-nrqlcon4,High CPU,,,,,,,,,True
+OSS - MINT QA3-infracon1,OSS - MINT QA3 - disk usage above 90%,,,,,,,,,
+OSS - MINT QA3-infracon2,OSS - MINT QA3 - Chronyd process monitor (for time-sync),,,,,,,,,
+OSS - MINT QA3-infracon3,OSS - MINT QA3 - Host not reporting or reachable,,,,,,,,,
+Restart_of_pods-nrqlcon1,Pod_restart,,,,,,,,,True
+HealthCheck_for_Cache&Video -nrqlcon1,HealthCheck_for_video&cache,,,,,,,,,True
+SpringbootVM_DEV_Alert-nrqlcon1,DEV_Host_HealthCheck_Failed,,,,,,,,,True
+SpringbootVM_QA_Alert-nrqlcon1,QA_Host_HealthCheck_Failed,,,,,,,,,True
+OSS - Myworld Inventory Ops - Host-nrqlcon1,Myworld - Non Prod Memory full,,,,,,,,,True
+OSS - Myworld - Inventory - Ops - Nonprod-nrqlcon1,NONPROD Myworld downtown,,,,,,,,,True
+OSS - Myworld - Inventory - Ops - Nonprod-nrqlcon2,NONPROD Myworld Memory Usage too high,,,,,,,,,True
+OSS - Myworld - Inventory - Ops - Nonprod-nrqlcon3,NONPROD Myworld CPU Usage too high,,,,,,,,,True
+OSS - Myworld - Inventory - Ops - Nonprod-nrqlcon4,My World Non prod Diskspace too high,,,,,,,,,True
+Sachin's Test Policy-nrqlcon1,Sachin's alert condition,,,,,,,,,True

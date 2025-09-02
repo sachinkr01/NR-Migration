@@ -1,5 +1,11 @@
 {
   "PRIVATE_LOCATION_MAP": {
-      "<private-location-name>": "<private-location-guid>"
+      "<private-location-name>": "<private-location-guid>",
+
+      "BIS Synthetics Minion": "MTQwMDM1M3xTWU5USHxQUklWQVRFX0xPQ0FUSU9OfDI5NDIwNjU2LWE4NzEtNDYwMC1hZDljLWZmZDEwODJiZGIxOQ",
+      "synthetic-minion-cert": "MTQwMDM1M3xTWU5USHxQUklWQVRFX0xPQ0FUSU9OfGJiNzM3MjNiLTQ2YTktNDJkNC1iOTQ3LTk5M2UyMjhjZmY2Mw"
   }
 }
+
+
+

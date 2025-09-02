@@ -54,12 +54,9 @@ SUPPORTED_CHANNELS = [
 
 logger = nrlogger.get_logger(os.path.basename(__file__))
 
-
 class NotificationsClient:
-
     def __init__(self):
         pass
-
 
     @staticmethod
     def query(func, user_api_key, account_id, region, cursor):
@@ -67,22 +64,20 @@ class NotificationsClient:
         logger.debug(json.dumps(payload))
         return nerdgraph.GraphQl.post(user_api_key, payload, region)
 
-
     @staticmethod
     def create_destination(destination, user_api_key, account_id, region):
         logger.info(f"Destination {destination['name']} creation started.")
         payload = NotificationsClient.create_destination_payload(account_id, destination)
         logger.debug(json.dumps(payload))
         result = nerdgraph.GraphQl.post(user_api_key, payload, region)
-        if 'response' in result:
-            if result['response']['data']['aiNotificationsCreateDestination']['error'] is not None:
-                logger.error(f"Error : {result['response']['data']['aiNotificationsCreateDestination']['error']}")
-            else:
-                destination_id =  result['response']['data']['aiNotificationsCreateDestination']['destination']['id']
-                destination.setdefault('targetDestinationId', destination_id)
-                logger.info(f"Destination {destination['name']} with id {destination['targetDestinationId']} creation complete.")
+        if 'response' in result and result['response']['data']['aiNotificationsCreateDestination']['error'] is None:
+            destination_id = result['response']['data']['aiNotificationsCreateDestination']['destination']['id']
+            destination['id'] = destination_id
+            destination['targetDestinationId'] = destination_id
+            logger.info(f"Destination {destination['name']} with id {destination_id} creation complete.")
+        else:
+            logger.error(f"Error: {result.get('response', {}).get('data', {}).get('aiNotificationsCreateDestination', {}).get('error', 'Unknown error')}")
         return result
-
 
     @staticmethod
     def delete_all_destinations(destinations_by_id, user_api_key, account_id, region):
@@ -90,7 +85,6 @@ class NotificationsClient:
         for destination in destinations_by_id.values():
             NotificationsClient.delete_destination(destination, user_api_key, account_id, region)
         logger.info(f"Destination deletion for account {account_id} complete.")
-
 
     @staticmethod
     def delete_destination(destination, user_api_key, account_id, region):
@@ -100,26 +94,25 @@ class NotificationsClient:
         result = nerdgraph.GraphQl.post(user_api_key, payload, region)
         if 'response' in result:
             if result['response']['data']['aiNotificationsDeleteDestination']['error'] is not None:
-                logger.error(f"Error : {result['response']['data']['aiNotificationsDeleteDestination']['error']}")
+                logger.error(f"Error: {result['response']['data']['aiNotificationsDeleteDestination']['error']}")
             else:
                 logger.info(f"Destination {destination['name']} with id {destination['id']} deletion complete.")
         return result
 
-
     @staticmethod
     def create_channel(channel, user_api_key, account_id, region):
+        logger.info(f"Channel {channel['name']} creation started.")
         payload = NotificationsClient.create_channel_payload(account_id, channel)
         logger.debug(json.dumps(payload))
         result = nerdgraph.GraphQl.post(user_api_key, payload, region)
-        if 'response' in result:
-            if result['response']['data']['aiNotificationsCreateChannel']['error'] is not None:
-                logger.error(f"Error : {result['response']['data']['aiNotificationsCreateChannel']['error']}")
-            else:
-                channel_id = result['response']['data']['aiNotificationsCreateChannel']['channel']['id']
-                channel.setdefault('targetChannelId', channel_id)
-                logger.info(f"Channel {channel['name']} with id {channel['targetChannelId']} creation complete.")
+        if 'response' in result and result['response']['data']['aiNotificationsCreateChannel']['error'] is None:
+            channel_id = result['response']['data']['aiNotificationsCreateChannel']['channel']['id']
+            channel['id'] = channel_id
+            channel['targetChannelId'] = channel_id
+            logger.info(f"Channel {channel['name']} with id {channel_id} creation complete.")
+        else:
+            logger.error(f"Error: {result.get('response', {}).get('data', {}).get('aiNotificationsCreateChannel', {}).get('error', 'Unknown error')}")
         return result
-
 
     @staticmethod
     def delete_all_channels(channels_by_id, user_api_key, account_id, region):
@@ -127,7 +120,6 @@ class NotificationsClient:
         for channel in channels_by_id.values():
             NotificationsClient.delete_channel(channel, user_api_key, account_id, region)
         logger.info(f"Channel deletion for account {account_id} complete.")
-
 
     @staticmethod
     def delete_channel(channel, user_api_key, account_id, region):
@@ -137,11 +129,10 @@ class NotificationsClient:
         result = nerdgraph.GraphQl.post(user_api_key, payload, region)
         if 'response' in result:
             if result['response']['data']['aiNotificationsDeleteChannel']['error'] is not None:
-                logger.error(f"Error : {result['response']['data']['aiNotificationsDeleteChannel']['error']}")
+                logger.error(f"Error: {result['response']['data']['aiNotificationsDeleteChannel']['error']}")
             else:
                 logger.info(f"Channel {channel['name']} with id {channel['id']} deletion complete.")
         return result
-
 
     @staticmethod
     def destinations(account_id, cursor):
@@ -156,10 +147,10 @@ class NotificationsClient:
                                         active
                                         createdAt
                                         properties {
-                                        displayValue
-                                        key
-                                        label
-                                        value
+                                            displayValue
+                                            key
+                                            label
+                                            value
                                         }
                                         status
                                         type
@@ -183,7 +174,6 @@ class NotificationsClient:
                 }'''
         variables = {'accountId': account_id, 'cursor': cursor}
         return {'query': query, 'variables': variables}
-
 
     @staticmethod
     def channels(account_id, cursor):
@@ -226,7 +216,6 @@ class NotificationsClient:
         variables = {'accountId': account_id, 'cursor': cursor}
         return {'query': query, 'variables': variables}
 
-
     @staticmethod
     def create_destination_payload(account_id, destination):
         mutation = '''mutation ($accountId: Int!, $destinationName: String!, $destinationType: AiNotificationsDestinationType!, $properties: [AiNotificationsPropertyInput!]!) {
@@ -258,7 +247,6 @@ class NotificationsClient:
             }
         }
 
-
     @staticmethod
     def delete_destination_payload(account_id, destination_id):
         mutation = '''mutation ($accountId: Int!, $destinationId: ID!) {
@@ -276,7 +264,6 @@ class NotificationsClient:
                 'destinationId': destination_id
             }
         }
-
 
     @staticmethod
     def create_channel_payload(account_id, channel):
@@ -312,7 +299,6 @@ class NotificationsClient:
                 'properties': channel['properties']
             }
         }
-
 
     @staticmethod
     def delete_channel_payload(account_id, channel_id):
